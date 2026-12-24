@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScreenSec</string>
+    <string name="tile_label">Blokada ekranu</string>
+    <string name="accessibility_service_label">ScreenSec — śledzenie wyjątków</string>
+    <string name="accessibility_service_description">Wykrywa nazwę aktywnej aplikacji wyłącznie po to, aby automatycznie wstrzymywać nakładkę FLAG_SECURE dla aplikacji dodanych do listy wyjątków. Nie odczytuje zawartości ekranu ani nie ma dostępu do internetu.</string>
+    <string name="notification_channel_name">Ochrona ekranu</string>
+    <string name="notification_channel_description">Powiadomienie utrzymujące aktywną nakładkę blokującą zrzuty i nagrywanie ekranu.</string>
+    <string name="notification_title">ScreenSec</string>
+    <string name="notification_text_active">Ochrona ekranu aktywna</string>
+    <string name="notification_text_paused">Wstrzymana dla wyjątku: %1$s</string>
+    <string name="notification_action_disable">Wyłącz</string>
+</resources>
