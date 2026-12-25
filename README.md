@@ -22,11 +22,11 @@ Prosta aplikacja na Androida (Kotlin + Jetpack Compose), która wyświetla niewi
 
 ## Jak pobrać i zbudować bez Android Studio (minimum miejsca)
 
-**Nie musisz instalować Android Studio**, emulatorów ani NDK. Na Linuxie i Windowsie wszystko da się skompilować z terminala, pobierając wyłącznie niezbędne minimum:
+**Nie musisz instalować Android Studio**, emulatorów ani NDK. Gotowe pliki `.apk` znajdziesz też w zakładce [GitHub Releases](https://github.com/miclat97/Screen-Sec/releases). Jeśli wolisz skompilować samodzielnie, na Linuxie i Windowsie wystarczy minimalny zestaw z terminala:
 
 | Składnik | Szacowane miejsce |
 |---|---|
-| JDK 17 (lub 21) | ~200–300 MB |
+| JDK 21 (lub 17) | ~200–300 MB |
 | Android Command Line Tools + tylko `platforms;android-35` i `build-tools;35.0.0` (opcjonalnie `platform-tools` dla `adb`) | ~400–500 MB (zamiast kilkunastu GB Android Studio) |
 | Cache Gradle (pobierany przy pierwszym buildzie) | ~300 MB |
 
@@ -38,13 +38,13 @@ Prosta aplikacja na Androida (Kotlin + Jetpack Compose), która wyświetla niewi
 
 Tak, na Linuxie Android SDK działa natywnie i jest nawet wygodniejsze niż na Windowsie.
 
-#### 1. Zainstaluj Git, `curl`, `unzip` i OpenJDK 17 (lub 21)
+#### 1. Zainstaluj Git, `curl`, `unzip` i OpenJDK 21 (lub 17)
 
-Ubuntu / Debian:
+Ubuntu / Debian (np. Debian 13 Trixie, gdzie `openjdk-17-jdk` został zastąpiony przez OpenJDK 21):
 ```bash
-sudo apt update && sudo apt install -y git curl unzip openjdk-17-jdk
+sudo apt update && sudo apt install -y git curl unzip openjdk-21-jdk
 ```
-*(Fedora: `sudo dnf install -y git curl unzip java-17-openjdk-devel`, Arch: `sudo pacman -S --needed git curl unzip jdk17-openjdk`.)*
+*(Alternatywnie `default-jdk`, które działa na Debianie 12/13 i Ubuntu. Fedora: `sudo dnf install -y git curl unzip java-21-openjdk-devel`, Arch: `sudo pacman -S --needed git curl unzip jdk21-openjdk`.)*
 
 #### 2. Sklonuj repozytorium
 
@@ -93,11 +93,11 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ### Windows (krok po kroku, PowerShell)
 
-#### 1. Zainstaluj Git i JDK 17 (lub 21)
+#### 1. Zainstaluj Git i JDK 21 (lub 17)
 
 ```powershell
 winget install --id Git.Git -e
-winget install --id EclipseAdoptium.Temurin.17.JDK -e
+winget install --id EclipseAdoptium.Temurin.21.JDK -e
 ```
 
 **Ważne:** po instalacji zamknij i otwórz nowe okno PowerShell, aby odświeżył się `PATH`.
