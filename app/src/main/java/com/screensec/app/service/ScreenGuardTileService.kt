@@ -46,7 +46,6 @@ class ScreenGuardTileService : TileService() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = when (state.effectiveStatus) {
                 EffectiveStatus.ACTIVE -> "Aktywna"
-                EffectiveStatus.PAUSED_FOR_EXCLUDED_APP -> "Wstrzymana"
                 EffectiveStatus.DISABLED -> "Wyłączona"
                 EffectiveStatus.MISSING_PERMISSION -> "Brak uprawnień"
             }

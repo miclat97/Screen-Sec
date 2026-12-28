@@ -6,15 +6,13 @@ Prosta aplikacja na Androida (Kotlin + Jetpack Compose), która wyświetla niewi
 
 - **Niewidoczna nakładka `FLAG_SECURE`**: pełnoekranowe okno typu `TYPE_APPLICATION_OVERLAY` z minimalną niezerową przezroczystością (`alpha = 0.01f`, ograniczoną przez `InputManager.maximumObscuringOpacityForTouch` na Androidzie 12+), dzięki czemu nie blokuje dotyku w większości aplikacji, pozostaje niewidoczne dla użytkownika i aktywnie wymusza czarną warstwę w SurfaceFlinger.
 - **Kafelek Szybkich ustawień (Quick Tile)**: kafelek **„Blokada ekranu”** w panelu powiadomień pozwala natychmiast włączać i wyłączać ochronę. Na Androidzie 13+ możesz go dodać jednym kliknięciem z poziomu aplikacji.
-- **Lista wyjątków dla wybranych aplikacji**: wyszukiwanie, filtrowanie (tylko wykluczone / aplikacje systemowe) oraz przypinanie wykluczonych aplikacji na górze listy. Usługa `AccessibilityService` wykrywa nazwę aktywnego pakietu i natychmiast ukrywa nakładkę dla aplikacji dodanych do wyjątków.
-- **Prywatność**: brak uprawnienia `INTERNET`, a konfiguracja `AccessibilityService` ma ustawione `android:canRetrieveWindowContent="false"` (aplikacja nie odczytuje zawartości ekranu).
+- **Prywatność**: brak uprawnienia `INTERNET`, brak `AccessibilityService` i brak `QUERY_ALL_PACKAGES` — aplikacja nie ma dostępu do treści ekranu, listy innych aplikacji ani sieci.
 - **Wznawianie po restarcie**: opcjonalne automatyczne uruchomienie ochrony po ponownym uruchomieniu telefonu.
 
 ## Wymagane uprawnienia
 
 1. **Wyświetlanie nad innymi aplikacjami (`SYSTEM_ALERT_WINDOW`)** — wymagane do wyświetlenia nakładki `FLAG_SECURE`.
-2. **Ułatwienia dostępu (`AppTrackerAccessibilityService`)** — opcjonalne, wymagane tylko do automatycznego wstrzymywania nakładki dla aplikacji z listy wyjątków.
-3. **Powiadomienia (`POST_NOTIFICATIONS`)** — na Androidzie 13+ pozwala wyświetlać ciche powiadomienie usługi w tle z przyciskiem „Wyłącz”.
+2. **Powiadomienia (`POST_NOTIFICATIONS`)** — na Androidzie 13+ pozwala wyświetlać ciche powiadomienie usługi w tle z przyciskiem „Wyłącz”.
 
 > **Uwaga o ekranach systemowych:** Android domyślnie ukrywa nakładki innych aplikacji na ekranach Ustawień i podobnych oknach systemowych, chyba że w *Opcjach programistycznych* włączysz przełącznik *Zezwalaj na nakładki ekranowe w Ustawieniach*.
 
@@ -153,12 +151,10 @@ app\build\outputs\apk\debug\app-debug.apk
   - Linux: `"$ANDROID_HOME/platform-tools/adb" install -r app/build/outputs/apk/debug/app-debug.apk`
   - Windows: `& "$env:ANDROID_HOME\platform-tools\adb.exe" install -r app\build\outputs\apk\debug\app-debug.apk`
 
-### Pierwsze uruchomienie (ważna wskazówka dla Androida 13+)
+### Pierwsze uruchomienie
 
 1. Otwórz **ScreenSec** i nadaj uprawnienie **Nakładka na ekran** (`Wyświetlanie nad innymi aplikacjami`).
-2. Aby działała lista wyjątków dla konkretnych aplikacji, włącz usługę **ScreenSec — śledzenie wyjątków** w **Ułatwieniach dostępu**.
-   - Na **Androidzie 13 i nowszych** dla aplikacji instalowanych ręcznie z APK przełącznik w Ułatwieniach dostępu jest domyślnie zablokowany (*Ustawienia z ograniczeniami*). Aby go odblokować: wejdź w **Ustawienia → Aplikacje → ScreenSec → menu `⋮` (prawy górny róg) → „Zezwól na ustawienia z ograniczeniami”**, a następnie wróć do Ułatwień dostępu.
-3. Dodaj kafelek **„Blokada ekranu”** do Szybkich ustawień (na Androidzie 13+ przyciskiem **Dodaj** bezpośrednio w aplikacji).
+2. Dodaj kafelek **„Blokada ekranu”** do Szybkich ustawień (na Androidzie 13+ przyciskiem **Dodaj** bezpośrednio w aplikacji).
 
 ## Sprzątanie po kompilacji (opcjonalnie)
 

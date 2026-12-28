@@ -46,18 +46,16 @@ jobs:
           SHA256=$(sha256sum "$APK_NAME" | awk '{print $1}')
 
           NOTES=$(cat <<EOF
-          Wydanie aplikacji **ScreenSec ${TAG}** (Android 8.0+ / API 26–35, bez uprawnienia \`INTERNET\`).
+          Wydanie aplikacji **ScreenSec ${TAG}** (Android 8.0+ / API 26–35, bez uprawnień \`INTERNET\`, \`AccessibilityService\` i \`QUERY_ALL_PACKAGES\`).
 
           ### Co zawiera
           - Niewidoczna pełnoekranowa nakładka \`FLAG_SECURE\` blokująca zrzuty ekranu, nagrywanie ekranu oraz przechwytywanie przez ADB (\`screencap\`, \`screenrecord\`, \`scrcpy\`).
           - Kafelek Szybkich ustawień (**„Blokada ekranu”**) do szybkiego włączania/wyłączania nakładki (na Androidzie 13+ dodawany jednym kliknięciem z aplikacji).
-          - Lista wyjątków dla wybranych aplikacji (wyszukiwarka, filtry, przypinanie wykluczonych aplikacji na górze) obsługiwana przez lekką usługę \`AccessibilityService\` (\`canRetrieveWindowContent="false"\`).
           - Opcjonalne wznawianie ochrony po restarcie telefonu.
 
           ### Instalacja
           1. Pobierz i zainstaluj \`${APK_NAME}\` (plik podpisany kluczem **debug**, gotowy do bezpośredniej instalacji / sideloadingu).
           2. Nadaj uprawnienie **Wyświetlanie nad innymi aplikacjami** (\`Nakładka na ekran\`).
-          3. *(Dla wyjątków aplikacji)* Włącz usługę **ScreenSec — śledzenie wyjątków** w **Ułatwieniach dostępu**. Na **Androidzie 13+** dla ręcznie instalowanego APK może być konieczne wcześniejsze wejście w **Ustawienia → Aplikacje → ScreenSec → menu \`⋮\` → „Zezwól na ustawienia z ograniczeniami”**.
 
           ### Suma kontrolna (SHA-256)
           \`\`\`text

@@ -13,9 +13,7 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.screensec.app.R
-import com.screensec.app.core.EffectiveStatus
 import com.screensec.app.core.ProtectionCoordinator
-import com.screensec.app.data.InstalledAppsLoader
 import com.screensec.app.ui.MainActivity
 
 class ScreenGuardService : Service() {
@@ -92,18 +90,7 @@ class ScreenGuardService : Service() {
         }
 
         private fun buildNotification(context: Context): Notification {
-            val state = ProtectionCoordinator.state.value
-            val contentText = if (state.effectiveStatus == EffectiveStatus.PAUSED_FOR_EXCLUDED_APP) {
-                val pkg = state.currentForegroundPackage
-                val appLabel = if (pkg != null) {
-                    InstalledAppsLoader.resolveAppLabel(context, pkg)
-                } else {
-                    ""
-                }
-                context.getString(R.string.notification_text_paused, appLabel)
-            } else {
-                context.getString(R.string.notification_text_active)
-            }
+            val contentText = context.getString(R.string.notification_text_active)
 
             val openIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
